@@ -37,6 +37,11 @@ def encode_base64(data: bytes) -> str:
 
 
 def decode_base64(text: str) -> bytes | None:
+    # NOTE: The standard decoder raises a plain ValueError, not binascii.Error,
+    # for text outside ASCII.
+    if not text.isascii():
+        return None
+
     padded = text + "=" * (-len(text) % 4)
 
     try:
